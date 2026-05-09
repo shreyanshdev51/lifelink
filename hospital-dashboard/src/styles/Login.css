@@ -1,0 +1,234 @@
+/* src/styles/Login.css */
+
+/* Obsidian Void Background */
+.login-void {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: #050505; /* Pitch black obsidian */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  perspective: 1000px;
+}
+
+/* Neural Network Mesh - CSS drawing of a faint glowing grid/mesh */
+.neural-mesh {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(239, 68, 68, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+    linear-gradient(rgba(239, 68, 68, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
+  background-position: center;
+  z-index: 0;
+  animation: meshDrift 30s linear infinite alternate;
+}
+
+@keyframes meshDrift {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(20px, -20px); }
+}
+
+/* 3D Container */
+.login-3d-container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  z-index: 10;
+  transform: rotateX(2deg) rotateY(-5deg); /* Slight 3D tilt */
+  transform-style: preserve-3d;
+  animation: float3D 6s ease-in-out infinite;
+}
+
+@keyframes float3D {
+  0%, 100% { transform: translateY(0) rotateX(2deg) rotateY(-5deg); }
+  50% { transform: translateY(-15px) rotateX(4deg) rotateY(-3deg); }
+}
+
+/* Anti-Gravity Glass Pane */
+.anti-gravity-pane {
+  display: flex;
+  align-items: center;
+  background: rgba(20, 20, 25, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15); /* Glowing silver hairline */
+  border-radius: 40px; /* Smooth organic corners */
+  padding: 3rem;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.8),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+  width: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pane Highlight Edge */
+.anti-gravity-pane::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  opacity: 0.5;
+}
+
+/* Medical Plus Left Section */
+.medical-plus-section {
+  flex-shrink: 0;
+  padding-right: 3rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 3D Pulsing Medical Plus */
+.medical-plus {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  animation: pulseRed 2s infinite ease-in-out;
+}
+.medical-plus::before, .medical-plus::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(135deg, #ff4b4b, #b91c1c);
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.6), inset 0 0 8px rgba(255,255,255,0.4);
+}
+.medical-plus::before {
+  top: 0; left: 20px;
+  width: 20px; height: 60px;
+}
+.medical-plus::after {
+  top: 20px; left: 0;
+  width: 60px; height: 20px;
+}
+
+@keyframes pulseRed {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(239, 68, 68, 0.5)); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 0 30px rgba(239, 68, 68, 0.9)); }
+}
+
+/* Login Form Center */
+.login-form-container {
+  flex-grow: 1;
+  padding-left: 3rem;
+}
+
+.login-title {
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.login-subtitle {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+}
+
+/* Glass Slats (Inputs) */
+.glass-slat {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  color: #ffffff;
+  font-size: 1rem;
+  font-family: 'Outfit', sans-serif;
+  margin-bottom: 1.25rem;
+  transition: all 0.3s ease;
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.glass-slat::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.glass-slat:hover, .glass-slat:focus {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: 
+    inset 0 2px 4px rgba(0,0,0,0.2),
+    0 0 15px rgba(6, 182, 212, 0.2);
+}
+
+/* Orbital Buttons Right Section */
+.orbital-buttons-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transform: translateZ(30px); /* Pushes them forward in 3D space */
+}
+
+/* Orbital Button Base */
+.orbital-btn {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 30px;
+  padding: 1.25rem 2rem;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Verified Professional (Blue Glow) */
+.orbital-btn.blue-glow {
+  border-color: rgba(56, 189, 248, 0.3);
+}
+.orbital-btn.blue-glow:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.8);
+  box-shadow: 
+    0 15px 35px rgba(0,0,0,0.6),
+    0 0 25px rgba(56, 189, 248, 0.4),
+    inset 0 0 10px rgba(56, 189, 248, 0.2);
+}
+
+/* General Responder (White Glow) */
+.orbital-btn.white-glow {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.orbital-btn.white-glow:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 
+    0 15px 35px rgba(0,0,0,0.6),
+    0 0 25px rgba(255, 255, 255, 0.3),
+    inset 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Button Icons */
+.orbital-icon {
+  width: 20px;
+  height: 20px;
+}
